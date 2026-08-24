@@ -6,9 +6,11 @@
     <title>Privacy Policy - Captionify</title>
     <style>
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; padding: 24px; max-width: 800px; margin: auto; color: #222; }
-        h1, h2 { color: #111; }
+        h1, h2, h3 { color: #111; }
         h1 { border-bottom: 2px solid #eee; padding-bottom: 8px; }
         .date { color: #666; font-size: 0.9em; margin-bottom: 24px; }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
     </style>
 </head>
 <body>
@@ -16,32 +18,38 @@
     <h1>Privacy Policy for Captionify</h1>
     <div class="date">Last updated: August 2026</div>
 
-    <p>This Privacy Policy applies to the <strong>Captionify</strong> mobile application (referred to as the "App"), developed by <strong>Whisperer World</strong> ("we", "us", or "our"). We are committed to protecting your privacy and ensuring transparency regarding how your data is handled.</p>
+    <p>This Privacy Policy applies to the <strong>Captionify</strong> mobile application (referred to as the "App"), developed by <strong>Whisperer World</strong> ("we", "us", or "our"). This document outlines how we collect, process, and protect your data when you use our video captioning, transcription, and translation services.</p>
 
-    <h2>1. Information We Process</h2>
+    <h2>1. Information We Process and Collect</h2>
     <ul>
-        <li><strong>Audio and Speech Data:</strong> To generate video captions and subtitles, the App processes speech and audio from the videos you select. Speech recognition is performed on-device or ephemerally. Audio recordings are never retained, sold, or shared with third parties for marketing purposes.</li>
-        <li><strong>Media and Storage Access:</strong> The App requests read/write access to your device's media gallery solely to allow you to import videos for captioning and export rendered captioned videos back to your device.</li>
-        <li><strong>Diagnostic and Crash Data:</strong> We may collect anonymous crash logs and performance metrics (via Firebase Crashlytics) to identify bugs and improve app stability. This data contains no personally identifiable information.</li>
+        <li><strong>Audio and Voice Recordings:</strong> To generate automated captions, subtitles, and voiceover transcriptions, the App extracts the audio stream from your selected video or microphone recording. This audio is securely transmitted over HTTPS to our backend infrastructure and trusted cloud speech-to-text/AI translation providers (such as Groq and AI inference APIs) solely to generate text transcripts and translations.</li>
+        <li><strong>Media and File Access:</strong> The App requires read/write access to your device's photo and video storage solely to allow you to import videos for captioning and export rendered video files directly to your device gallery.</li>
+        <li><strong>User Feedback and Communications:</strong> If you submit feedback through our in-app feedback screen, we collect the message and email you provide to resolve issues and improve the app.</li>
+        <li><strong>Diagnostic Data:</strong> We collect anonymous crash logs and performance metrics (via Firebase Crashlytics) to ensure app stability. No personally identifiable data is attached to these logs.</li>
     </ul>
 
-    <h2>2. Data Storage and Retention</h2>
-    <p>All video editing and caption rendering occurs locally on your device. We do not store your personal media, processed videos, or raw audio files on external servers.</p>
-
-    <h2>3. Third-Party Services</h2>
-    <p>The App may utilize trusted third-party service providers solely for essential operational diagnostics:</p>
+    <h2>2. Data Handling, Security, and Retention</h2>
     <ul>
-        <li><strong>Google Play Services / Firebase:</strong> Used for crash reporting and app performance monitoring.</li>
+        <li><strong>Ephemeral Processing:</strong> Audio files and voice recordings transmitted to our backend and third-party AI APIs are processed ephemerally. Raw audio data is used strictly to produce text transcripts and is discarded immediately after processing. We do not store, catalog, sell, or use your personal audio/video files to train public AI models.</li>
+        <li><strong>Encryption in Transit:</strong> All data transmissions between the App, our backend, and API service providers are encrypted using industry-standard TLS/HTTPS protocols.</li>
+        <li><strong>Local Rendering:</strong> Video editing, styling, and final video rendering are handled on your device before saving to your local gallery.</li>
+    </ul>
+
+    <h2>3. Third-Party Service Providers</h2>
+    <p>We work with trusted third-party service providers who assist us in delivering app functionality under strict data security standards:</p>
+    <ul>
+        <li><strong>Cloud AI and Transcription Providers (e.g., Groq):</strong> Used securely to process audio-to-text transcription and multi-language translations.</li>
+        <li><strong>Google Firebase:</strong> Used for diagnostic crash reporting and performance monitoring.</li>
     </ul>
 
     <h2>4. Children’s Privacy</h2>
-    <p>Captionify is not directed toward children under the age of 13. We do not knowingly collect or solicit personal information from children.</p>
+    <p>Captionify is not directed to children under the age of 13. We do not knowingly collect personal information from children.</p>
 
     <h2>5. Changes to This Policy</h2>
-    <p>We may update our Privacy Policy periodically. Any updates will be reflected on this page with an updated revision date.</p>
+    <p>We may update this Privacy Policy from time to time. Any changes will be posted directly to this page with an updated revision date.</p>
 
     <h2>6. Contact Us</h2>
-    <p>If you have any questions or concerns regarding this Privacy Policy, please contact us at:</p>
+    <p>If you have any questions or feedback regarding this Privacy Policy, please reach out to us at:</p>
     <p><strong>Email:</strong> <a href="mailto:whispererworld.official@gmail.com">whispererworld.official@gmail.com</a></p>
 
 </body>
