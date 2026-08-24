@@ -5,52 +5,137 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy - Captionify</title>
     <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; padding: 24px; max-width: 800px; margin: auto; color: #222; }
-        h1, h2, h3 { color: #111; }
-        h1 { border-bottom: 2px solid #eee; padding-bottom: 8px; }
-        .date { color: #666; font-size: 0.9em; margin-bottom: 24px; }
-        ul { padding-left: 20px; }
-        li { margin-bottom: 8px; }
+        :root {
+            --primary: #3B5B30;
+            --text-dark: #1A2616;
+            --bg-light: #F9FAF6;
+            --card-bg: #FFFFFF;
+            --border: #E2E8F0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.65;
+            padding: 32px 20px;
+            max-width: 820px;
+            margin: auto;
+            color: #2D3748;
+            background-color: var(--bg-light);
+        }
+        .container {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        h1 {
+            color: var(--text-dark);
+            font-size: 2rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 12px;
+            margin-top: 0;
+        }
+        h2 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-top: 28px;
+            border-left: 4px solid var(--primary);
+            padding-left: 10px;
+        }
+        .date {
+            color: #718096;
+            font-size: 0.9em;
+            margin-bottom: 24px;
+        }
+        ul { padding-left: 24px; }
+        li { margin-bottom: 10px; }
+        strong { color: #1A202C; }
+        .highlight-box {
+            background-color: #EDF7ED;
+            border-left: 4px solid var(--primary);
+            padding: 14px 18px;
+            margin: 18px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        a { color: var(--primary); text-decoration: underline; }
+        @media (max-width: 600px) {
+            body { padding: 16px 12px; }
+            .container { padding: 24px 18px; }
+        }
     </style>
 </head>
 <body>
 
+<div class="container">
     <h1>Privacy Policy for Captionify</h1>
-    <div class="date">Last updated: August 2026</div>
+    <div class="date"><strong>Effective Date:</strong> August 2026</div>
 
-    <p>This Privacy Policy applies to the <strong>Captionify</strong> mobile application (referred to as the "App"), developed by <strong>Whisperer World</strong> ("we", "us", or "our"). This document outlines how we collect, process, and protect your data when you use our video captioning, transcription, and translation services.</p>
+    <p>This Privacy Policy applies to the <strong>Captionify</strong> mobile application (referred to as the "App"), owned and operated by <strong>Whisperer World</strong> ("we", "us", or "our"). We are committed to protecting your privacy and ensuring you have complete control over your media and personal data.</p>
 
-    <h2>1. Information We Process and Collect</h2>
+    <div class="highlight-box">
+        <strong>Privacy at a Glance:</strong> We do not store, sell, or share your personal videos or audio recordings. Video processing, subtitle rendering, and draft storage happen 100% locally on your device. Only extracted audio snippets are ephemerally processed for AI speech-to-text transcription.
+    </div>
+
+    <h2>1. Information We Access and Process</h2>
     <ul>
-        <li><strong>Audio and Voice Recordings:</strong> To generate automated captions, subtitles, and voiceover transcriptions, the App extracts the audio stream from your selected video or microphone recording. This audio is securely transmitted over HTTPS to our backend infrastructure and trusted cloud speech-to-text/AI translation providers (such as Groq and AI inference APIs) solely to generate text transcripts and translations.</li>
-        <li><strong>Media and File Access:</strong> The App requires read/write access to your device's photo and video storage solely to allow you to import videos for captioning and export rendered video files directly to your device gallery.</li>
-        <li><strong>User Feedback and Communications:</strong> If you submit feedback through our in-app feedback screen, we collect the message and email you provide to resolve issues and improve the app.</li>
-        <li><strong>Diagnostic Data:</strong> We collect anonymous crash logs and performance metrics (via Firebase Crashlytics) to ensure app stability. No personally identifiable data is attached to these logs.</li>
+        <li><strong>Audio & Voice Recordings:</strong> When you request auto-captioning or record voice-overs, the App extracts the audio stream from your selected video or device microphone. This audio is temporarily transmitted over an encrypted (HTTPS/TLS) connection to secure speech-to-text AI providers (such as Groq, Deepgram, and Cloudflare AI) solely to generate word-level timestamps and subtitle text.</li>
+        <li><strong>On-Device Video Files & Media:</strong> We request storage / media read and write permissions solely to let you choose videos from your device gallery and save exported captioned videos. <em>Your source videos are never uploaded to any remote server.</em></li>
+        <li><strong>On-Device Translations:</strong> Language translation is performed locally on your device using Google ML Kit on-device translation models, ensuring translation text remains private.</li>
+        <li><strong>Local Project Drafts & Preferences:</strong> Your recent subtitle edits, text styles, and app settings (such as theme and preferred transcription limits) are stored locally on your device using an encrypted local database (Hive). This data never leaves your device.</li>
+        <li><strong>Crash Reporting & Diagnostics:</strong> We use Firebase Crashlytics to automatically gather anonymized crash logs, operating system versions, and performance diagnostics to fix bugs. No personally identifiable information (PII) or user media is included in diagnostic logs.</li>
     </ul>
 
-    <h2>2. Data Handling, Security, and Retention</h2>
+    <h2>2. How We Use Your Data</h2>
+    <p>We process your data strictly to provide core application features:</p>
     <ul>
-        <li><strong>Ephemeral Processing:</strong> Audio files and voice recordings transmitted to our backend and third-party AI APIs are processed ephemerally. Raw audio data is used strictly to produce text transcripts and is discarded immediately after processing. We do not store, catalog, sell, or use your personal audio/video files to train public AI models.</li>
-        <li><strong>Encryption in Transit:</strong> All data transmissions between the App, our backend, and API service providers are encrypted using industry-standard TLS/HTTPS protocols.</li>
-        <li><strong>Local Rendering:</strong> Video editing, styling, and final video rendering are handled on your device before saving to your local gallery.</li>
+        <li>To transcribe speech to text and synchronize word timestamps with your video.</li>
+        <li>To render, burn-in, and style subtitles onto your video locally on your device.</li>
+        <li>To record and synchronize voice-over audio with video playback.</li>
+        <li>To detect app crashes and maintain app stability.</li>
     </ul>
 
-    <h2>3. Third-Party Service Providers</h2>
-    <p>We work with trusted third-party service providers who assist us in delivering app functionality under strict data security standards:</p>
+    <h2>3. Data Retention and Ephemeral Processing</h2>
     <ul>
-        <li><strong>Cloud AI and Transcription Providers (e.g., Groq):</strong> Used securely to process audio-to-text transcription and multi-language translations.</li>
-        <li><strong>Google Firebase:</strong> Used for diagnostic crash reporting and performance monitoring.</li>
+        <li><strong>Zero Remote Media Retention:</strong> Audio sent to third-party transcription APIs is processed ephemerally in real-time. Once the transcript is generated and returned to your phone, the audio is immediately discarded.</li>
+        <li><strong>No AI Model Training:</strong> Your voice recordings and video audio are never used to train, retrain, or improve public or private AI models.</li>
+        <li><strong>Local Project Data:</strong> Project drafts saved on your device remain there until you manually delete them inside the app or clear the app's local storage.</li>
     </ul>
 
-    <h2>4. Children’s Privacy</h2>
-    <p>Captionify is not directed to children under the age of 13. We do not knowingly collect personal information from children.</p>
+    <h2>4. Third-Party Service Providers</h2>
+    <p>To deliver automated transcription and diagnostics, we integrate with trusted third-party providers bound by strict confidentiality and data protection standards:</p>
+    <ul>
+        <li><strong>AI Speech-to-Text Providers:</strong> Groq Inc., Deepgram Inc., and Cloudflare Inc. (ephemeral audio-to-text inference).</li>
+        <li><strong>Google ML Kit:</strong> On-device language identification and offline translation.</li>
+        <li><strong>Google Firebase Crashlytics:</strong> Anonymized diagnostic crash reports.</li>
+    </ul>
 
-    <h2>5. Changes to This Policy</h2>
-    <p>We may update this Privacy Policy from time to time. Any changes will be posted directly to this page with an updated revision date.</p>
+    <h2>5. User Data Rights & Data Deletion</h2>
+    <p>Because Captionify does not require account creation and does not store personal media on remote servers, you have complete ownership and control over your data:</p>
+    <ul>
+        <li><strong>Deleting Local Drafts:</strong> You can delete any saved project draft directly from the home screen project list.</li>
+        <li><strong>Complete Data Erasure:</strong> Uninstalling the application or clearing the App Storage in your Android settings will immediately and permanently erase all saved local projects, downloaded offline language models, and preferences.</li>
+    </ul>
 
-    <h2>6. Contact Us</h2>
-    <p>If you have any questions or feedback regarding this Privacy Policy, please reach out to us at:</p>
-    <p><strong>Email:</strong> <a href="mailto:whispererworld.official@gmail.com">whispererworld.official@gmail.com</a></p>
+    <h2>6. Permissions Used</h2>
+    <ul>
+        <li><code>RECORD_AUDIO</code>: Required only when you use the in-app microphone to record custom voice-overs.</li>
+        <li><code>READ_MEDIA_VIDEO / READ_EXTERNAL_STORAGE</code>: Used solely to select video files from your device gallery.</li>
+        <li><code>INTERNET / ACCESS_NETWORK_STATE</code>: Required to communicate with transcription APIs and check for model updates.</li>
+    </ul>
+
+    <h2>7. Children’s Privacy</h2>
+    <p>Captionify is not directed toward children under the age of 13. We do not knowingly collect or solicit personal information from children.</p>
+
+    <h2>8. Changes to This Privacy Policy</h2>
+    <p>We may update this Privacy Policy periodically to reflect app updates or regulatory changes. Any modifications will be posted to this page with an updated effective date.</p>
+
+    <h2>9. Contact Us</h2>
+    <p>If you have any questions, concerns, or requests regarding this Privacy Policy, please contact us at:</p>
+    <p>
+        <strong>Whisperer World</strong><br>
+        <strong>Email:</strong> <a href="mailto:whispererworld.official@gmail.com">whispererworld.official@gmail.com</a>
+    </p>
+</div>
 
 </body>
 </html>
