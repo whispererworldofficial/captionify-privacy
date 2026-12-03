@@ -68,19 +68,21 @@
 
 <div class="container">
     <h1>Privacy Policy for Captionify</h1>
-    <div class="date"><strong>Effective Date:</strong> November 2026 (Version 2.0)</div>
+    <div class="date"><strong>Effective Date:</strong> December 2026 (Version 2.2)</div>
 
     <p>This Privacy Policy applies to the <strong>Captionify</strong> mobile application (referred to as the "App"), owned and operated by <strong>Whisperer World</strong> ("we", "us", or "our"). We are committed to protecting your privacy and ensuring you have complete control over your media, subtitles, and personal data.</p>
 
     <div class="highlight-box">
-        <strong>Privacy at a Glance:</strong> We do not store, sell, or share your personal videos, audio recordings, or subtitle files. Video processing, subtitle styling, timeline editing, and draft saves happen 100% locally on your device. Only extracted audio snippets are ephemerally processed for AI speech-to-text transcription.
+        <strong>Privacy at a Glance:</strong> We do not store, sell, or share your personal videos, audio recordings, or subtitle files. Video processing, caption styling, text overlays, timeline editing, and draft saves happen 100% locally on your device. Only extracted audio snippets (for AI transcription) and optional sticker search queries (sent to KLIPY when searching stickers) are transmitted over encrypted connections.
     </div>
 
     <h2>1. Information We Access and Process</h2>
     <ul>
-        <li><strong>Audio & Speech Transcription:</strong> When you generate automated captions or dictate custom text, the App extracts the audio stream from your selected video clip (or device microphone if dictation is chosen). This audio is temporarily transmitted over an encrypted (HTTPS/TLS) connection to secure speech-to-text AI providers (such as Groq, Deepgram, and Cloudflare AI) solely to generate synchronized word-level timestamps and subtitle text.</li>
-        <li><strong>On-Device Video Files & Media:</strong> We request media read and write permissions solely to let you choose videos from your device gallery and save exported captioned videos to your device. <em>Your original source videos are never uploaded to any remote server.</em></li>
-        <li><strong>Subtitle Files (.SRT, .VTT, .ASS, .TXT):</strong> Any subtitle files you import or export are handled 100% locally on your device file storage. We do not inspect, transmit, or store your external subtitle files remotely.</li>
+        <li><strong>Audio &amp; Speech Transcription:</strong> When you generate automated captions (with optional spoken language selection) or dictate custom text, the App extracts the audio stream from your selected video clip (or device microphone if dictation is chosen). This audio is temporarily transmitted over an encrypted (HTTPS/TLS) connection to secure speech-to-text AI providers (such as Groq, Deepgram, and Cloudflare AI) solely to generate synchronized word-level timestamps and subtitle text.</li>
+        <li><strong>Animated Stickers (KLIPY API):</strong> When you open the Stickers picker, trending stickers are fetched from <strong>KLIPY</strong> (<code>api.klipy.com</code>). If you optionally type a search query, your search text is transmitted over HTTPS to KLIPY solely to return matching stickers and record sticker share events. Captionify does not send user or device IDs to KLIPY, does not allow downloading stickers as standalone files, and does not permanently store KLIPY sticker files on your device—selected stickers are held only transiently in memory or temporary export storage during video rendering and are deleted immediately after export finishes.</li>
+        <li><strong>Text Overlays &amp; Caption Styling:</strong> Custom text overlays, animated title presets, fonts, and caption styles are created, previewed, and rendered 100% locally on your device without uploading text content to any server.</li>
+        <li><strong>On-Device Video Files &amp; Media:</strong> We request media read and write permissions solely to let you choose videos from your device gallery and save exported captioned videos to your device. <em>Your original source videos are never uploaded to any remote server.</em></li>
+        <li><strong>Subtitle Files (.SRT, .VTT, .ASS, .TXT):</strong> Subtitle files you import (<code>.SRT</code>, <code>.VTT</code>, <code>.ASS</code>, <code>.TXT</code>) or export (<code>.SRT</code>, <code>.VTT</code>) are handled 100% locally on your device file storage. We do not inspect, transmit, or store your subtitle files remotely.</li>
         <li><strong>On-Device Offline Translations:</strong> Language translation is performed locally on your device using Google ML Kit on-device translation models, ensuring translated text remains completely private and functions without an active internet connection.</li>
         <li><strong>Local Project Drafts & Preferences:</strong> Your recent subtitle edits, animated styling configurations, timeline cuts, and app preferences are stored locally on your device using a private local database (Hive). This data never leaves your device.</li>
         <li><strong>Crash Reporting & Diagnostics:</strong> We use Firebase Crashlytics to automatically gather anonymized crash logs, operating system versions, and performance diagnostics to fix bugs. No personally identifiable information (PII) or user media is included in diagnostic logs.</li>
@@ -90,14 +92,16 @@
     <p>We process your data strictly to provide core application features:</p>
     <ul>
         <li>To transcribe speech to text and synchronize word timestamps with your video.</li>
-        <li>To render, animate, burn-in, and style subtitles onto your video locally on your device.</li>
-        <li>To import and export universal subtitle files (.SRT, .VTT, .ASS, .TXT) directly to and from your device storage.</li>
+        <li>To render, animate, burn-in, and style subtitles, text overlays, and animated stickers onto your video locally on your device.</li>
+        <li>To fetch and search online animated stickers via KLIPY when you use the Stickers picker.</li>
+        <li>To import subtitle files (.SRT, .VTT, .ASS, .TXT) and export universal subtitle files (.SRT, .VTT) directly to and from your device storage.</li>
         <li>To detect app crashes and maintain app performance and stability.</li>
     </ul>
 
     <h2>3. Data Retention and Ephemeral Processing</h2>
     <ul>
         <li><strong>Zero Remote Media Retention:</strong> Audio sent to third-party transcription APIs is processed ephemerally in real-time. Once the transcript is generated and returned to your phone, the audio stream is immediately discarded.</li>
+        <li><strong>Sticker Data &amp; Transient Export Files:</strong> Selected KLIPY stickers are streamed directly from KLIPY URLs and never retained permanently on your device; any temporary sticker files created for FFmpeg video rendering are deleted immediately once export completes. Optional sticker search queries sent to KLIPY are subject to KLIPY’s API privacy and analytics handling.</li>
         <li><strong>No AI Model Training:</strong> Your voice recordings and video audio are never used to train, retrain, or improve public or private AI models.</li>
         <li><strong>Local Project Data:</strong> Project drafts saved on your device remain there until you manually delete them inside the app or clear the app's local storage.</li>
     </ul>
@@ -106,6 +110,7 @@
     <p>To deliver automated transcription and diagnostics, we integrate with trusted third-party providers bound by strict confidentiality and data protection standards:</p>
     <ul>
         <li><strong>AI Speech-to-Text Providers:</strong> Groq Inc., Deepgram Inc., and Cloudflare Inc. (ephemeral audio-to-text inference).</li>
+        <li><strong>KLIPY API (<code>api.klipy.com</code>):</strong> Online animated sticker discovery, search, and streaming.</li>
         <li><strong>Google ML Kit:</strong> On-device language identification and offline translation.</li>
         <li><strong>Google Firebase Crashlytics:</strong> Anonymized diagnostic crash reports.</li>
     </ul>
@@ -120,9 +125,9 @@
     <h2>6. Permissions Used</h2>
     <ul>
         <li><code>READ_MEDIA_VIDEO / READ_EXTERNAL_STORAGE</code>: Used solely to select video files from your device gallery.</li>
-        <li><code>WRITE_EXTERNAL_STORAGE / Downloads</code>: Used solely to save exported video clips and subtitle files (.SRT, .VTT, .ASS, .TXT).</li>
+        <li><code>WRITE_EXTERNAL_STORAGE / Downloads</code>: Used solely to save exported video clips and subtitle files (.SRT, .VTT).</li>
         <li><code>RECORD_AUDIO</code>: Required only if you use microphone dictation to create custom captions.</li>
-        <li><code>INTERNET / ACCESS_NETWORK_STATE</code>: Required to communicate with transcription APIs and check for translation model updates.</li>
+        <li><code>INTERNET / ACCESS_NETWORK_STATE</code>: Required to communicate with transcription APIs, fetch online stickers from KLIPY, and check for translation model updates.</li>
     </ul>
 
     <h2>7. Children’s Privacy</h2>
