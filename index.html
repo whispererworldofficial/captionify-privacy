@@ -78,13 +78,14 @@
 
     <h2>1. Information We Access and Process</h2>
     <ul>
-        <li><strong>Audio &amp; Speech Transcription:</strong> When you generate automated captions (with optional spoken language selection) or dictate custom text, the App extracts the audio stream from your selected video clip (or device microphone if dictation is chosen). This audio is temporarily transmitted over an encrypted (HTTPS/TLS) connection to secure speech-to-text AI providers (such as Groq, Deepgram, and Cloudflare AI) solely to generate synchronized word-level timestamps and subtitle text.</li>
+        <li><strong>Audio &amp; Speech Transcription:</strong> When you generate automated captions (with optional spoken language selection) or dictate custom text, the App extracts the audio stream from your selected video clip (or device microphone if dictation is chosen). This audio is temporarily transmitted over an encrypted (HTTPS/TLS) connection to secure third-party cloud speech-to-text AI services solely to generate synchronized word-level timestamps and subtitle text.</li>
+        <li><strong>Anonymous Authentication, App Integrity &amp; Fair Usage:</strong> To protect transcription services from automated abuse without requiring sign-up, Captionify uses Google Firebase Anonymous Authentication (assigning a random, app-scoped anonymous user ID) and Firebase App Check (Google Play Integrity) to verify genuine app requests. Your anonymous user ID and a one-way hashed request identifier are used strictly to enforce anti-spam rate limits and daily usage quotas.</li>
         <li><strong>Animated Stickers (KLIPY API):</strong> When you open the Stickers picker, trending stickers are fetched from <strong>KLIPY</strong> (<code>api.klipy.com</code>). If you optionally type a search query, your search text is transmitted over HTTPS to KLIPY solely to return matching stickers and record sticker share events. Captionify does not send user or device IDs to KLIPY, does not allow downloading stickers as standalone files, and does not permanently store KLIPY sticker files on your device—selected stickers are held only transiently in memory or temporary export storage during video rendering and are deleted immediately after export finishes.</li>
         <li><strong>Text Overlays &amp; Caption Styling:</strong> Custom text overlays, animated title presets, fonts, and caption styles are created, previewed, and rendered 100% locally on your device without uploading text content to any server.</li>
         <li><strong>On-Device Video Files &amp; Media:</strong> We request media read and write permissions solely to let you choose videos from your device gallery and save exported captioned videos to your device. <em>Your original source videos are never uploaded to any remote server.</em></li>
         <li><strong>Subtitle Files (.SRT, .VTT, .ASS, .TXT):</strong> Subtitle files you import (<code>.SRT</code>, <code>.VTT</code>, <code>.ASS</code>, <code>.TXT</code>) or export (<code>.SRT</code>, <code>.VTT</code>) are handled 100% locally on your device file storage. We do not inspect, transmit, or store your subtitle files remotely.</li>
         <li><strong>On-Device Offline Translations:</strong> Language translation is performed locally on your device using Google ML Kit on-device translation models, ensuring translated text remains completely private and functions without an active internet connection.</li>
-        <li><strong>Local Project Drafts & Preferences:</strong> Your recent subtitle edits, animated styling configurations, timeline cuts, and app preferences are stored locally on your device using a private local database (Hive). This data never leaves your device.</li>
+        <li><strong>Local Project Drafts &amp; Preferences:</strong> Your recent subtitle edits, animated styling configurations, timeline cuts, and app preferences are stored privately in local storage on your device. This data never leaves your device.</li>
         <li><strong>Crash Reporting & Diagnostics:</strong> We use Firebase Crashlytics to automatically gather anonymized crash logs, operating system versions, and performance diagnostics to fix bugs. No personally identifiable information (PII) or user media is included in diagnostic logs.</li>
     </ul>
 
@@ -95,24 +96,24 @@
         <li>To render, animate, burn-in, and style subtitles, text overlays, and animated stickers onto your video locally on your device.</li>
         <li>To fetch and search online animated stickers via KLIPY when you use the Stickers picker.</li>
         <li>To import subtitle files (.SRT, .VTT, .ASS, .TXT) and export universal subtitle files (.SRT, .VTT) directly to and from your device storage.</li>
-        <li>To detect app crashes and maintain app performance and stability.</li>
+        <li>To detect app crashes, verify genuine app integrity, and prevent automated API abuse.</li>
     </ul>
 
     <h2>3. Data Retention and Ephemeral Processing</h2>
     <ul>
         <li><strong>Zero Remote Media Retention:</strong> Audio sent to third-party transcription APIs is processed ephemerally in real-time. Once the transcript is generated and returned to your phone, the audio stream is immediately discarded.</li>
-        <li><strong>Sticker Data &amp; Transient Export Files:</strong> Selected KLIPY stickers are streamed directly from KLIPY URLs and never retained permanently on your device; any temporary sticker files created for FFmpeg video rendering are deleted immediately once export completes. Optional sticker search queries sent to KLIPY are subject to KLIPY’s API privacy and analytics handling.</li>
+        <li><strong>Sticker Data &amp; Transient Export Files:</strong> Selected KLIPY stickers are streamed directly from KLIPY URLs and never retained permanently on your device; any temporary sticker files created during video rendering are deleted immediately once export completes. Optional sticker search queries sent to KLIPY are subject to KLIPY’s API privacy and analytics handling.</li>
         <li><strong>No AI Model Training:</strong> Your voice recordings and video audio are never used to train, retrain, or improve public or private AI models.</li>
         <li><strong>Local Project Data:</strong> Project drafts saved on your device remain there until you manually delete them inside the app or clear the app's local storage.</li>
     </ul>
 
     <h2>4. Third-Party Service Providers</h2>
-    <p>To deliver automated transcription and diagnostics, we integrate with trusted third-party providers bound by strict confidentiality and data protection standards:</p>
+    <p>To deliver automated transcription, sticker discovery, integrity verification, and diagnostics, we integrate with trusted third-party services bound by strict confidentiality and data protection standards:</p>
     <ul>
-        <li><strong>AI Speech-to-Text Providers:</strong> Groq Inc., Deepgram Inc., and Cloudflare Inc. (ephemeral audio-to-text inference).</li>
+        <li><strong>Cloud Speech-to-Text AI Services:</strong> Ephemeral audio-to-text transcription.</li>
         <li><strong>KLIPY API (<code>api.klipy.com</code>):</strong> Online animated sticker discovery, search, and streaming.</li>
+        <li><strong>Google Firebase (Authentication, App Check / Play Integrity &amp; Crashlytics):</strong> Anonymous session verification, anti-abuse integrity checks, and anonymized crash diagnostics.</li>
         <li><strong>Google ML Kit:</strong> On-device language identification and offline translation.</li>
-        <li><strong>Google Firebase Crashlytics:</strong> Anonymized diagnostic crash reports.</li>
     </ul>
 
     <h2>5. User Data Rights & Data Deletion</h2>
